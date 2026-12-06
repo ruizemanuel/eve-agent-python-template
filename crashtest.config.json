@@ -1,0 +1,59 @@
+{
+  "env": {
+    "BACKEND_URL": "https://api.tasks.test"
+  },
+  "scenarios": {
+    "create_task": { "input": { "title": "Call the supplier about order 4213" } },
+    "update_task": { "input": { "id": 7, "completed": true } },
+    "delete_task": { "input": { "id": 7 } },
+    "list_tasks": { "input": { "status": "open" } }
+  },
+  "identity": { "create_task": ["title"] },
+  "fixtures": [
+    {
+      "method": "POST",
+      "url": "https://api.tasks.test/v1/tasks",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "title": "{{body.title}}",
+        "notes": null,
+        "completed": false,
+        "created_at": "2026-12-06T00:00:00Z",
+        "updated_at": "2026-12-06T00:00:00Z"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.tasks.test/v1/tasks*",
+      "body": [
+        {
+          "id": 7,
+          "title": "Call the supplier about order 4213",
+          "notes": null,
+          "completed": false,
+          "created_at": "2026-12-06T00:00:00Z",
+          "updated_at": "2026-12-06T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "method": "PATCH",
+      "url": "https://api.tasks.test/v1/tasks/7",
+      "body": {
+        "id": 7,
+        "title": "Call the supplier about order 4213",
+        "notes": null,
+        "completed": true,
+        "created_at": "2026-12-06T00:00:00Z",
+        "updated_at": "2026-12-06T00:00:01Z"
+      }
+    },
+    {
+      "method": "DELETE",
+      "url": "https://api.tasks.test/v1/tasks/7",
+      "status": 204,
+      "repeat": { "status": 404, "body": { "detail": "Task not found" } }
+    }
+  ]
+}
