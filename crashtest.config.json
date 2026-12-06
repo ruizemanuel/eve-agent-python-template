@@ -3,12 +3,38 @@
     "BACKEND_URL": "https://api.tasks.test"
   },
   "scenarios": {
-    "create_task": { "input": { "title": "Call the supplier about order 4213" } },
-    "update_task": { "input": { "id": 7, "completed": true } },
-    "delete_task": { "input": { "id": 7 } },
-    "list_tasks": { "input": { "status": "open" } }
+    "create_task": {
+      "input": {
+        "title": "Call the supplier about order 4213"
+      }
+    },
+    "update_task": {
+      "input": {
+        "id": 7,
+        "completed": true
+      }
+    },
+    "delete_task": {
+      "input": {
+        "id": 7
+      }
+    },
+    "list_tasks": {
+      "input": {
+        "status": "open"
+      }
+    }
   },
-  "identity": { "create_task": ["title"] },
+  "identity": {
+    "create_task": [
+      "title"
+    ]
+  },
+  "effects": {
+    "ignore": [
+      "https://api.tasks.test/tools/*"
+    ]
+  },
   "fixtures": [
     {
       "method": "POST",
@@ -53,7 +79,12 @@
       "method": "DELETE",
       "url": "https://api.tasks.test/v1/tasks/7",
       "status": 204,
-      "repeat": { "status": 404, "body": { "detail": "Task not found" } }
+      "repeat": {
+        "status": 404,
+        "body": {
+          "detail": "Task not found"
+        }
+      }
     }
   ]
 }
